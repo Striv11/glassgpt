@@ -1,0 +1,1 @@
+{"name": "glassgpt", "description": "A tiny GPT trained from scratch in NumPy, with a browser explorer for attention and next-token probabilities.", "language": "Python", "arc_days": 7, "pages": true}
