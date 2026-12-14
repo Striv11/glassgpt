@@ -37,10 +37,11 @@ bash check.sh        # format check, lint, tests
 Planned. Day 1 ships the model library:
 ```python
 from glassgpt import Config, GPT, CharTokenizer
+
 tok = CharTokenizer.from_text("hello world")
 model = GPT(Config(vocab_size=tok.vocab_size, block_size=16, n_layer=2, n_head=2, d_model=16))
 logits, cache = model.forward(np.array([tok.encode("hello")]))
-cache["attn"][0].shape   # (1, 2, 5, 5): layer-0 attention for each head
+cache["attn"][0].shape  # (1, 2, 5, 5): layer-0 attention for each head
 ```
 
 ## Design decisions & trade-offs
