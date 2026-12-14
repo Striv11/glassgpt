@@ -33,8 +33,14 @@ pip install -e '.[dev]'
 bash check.sh        # format check, lint, tests
 ```
 
+## Training
+```bash
+python -m glassgpt.train --steps 400 --out checkpoint.npz   # ~30 s on a laptop CPU
+```
+Trains on the bundled, original corpus (`src/glassgpt/data/corpus.txt`, ~6.7 KB) with a 90/10 contiguous train/val split, linear warmup + cosine LR, gradient clipping and a fixed-seed validation set. The log prints a unigram baseline; with defaults validation loss goes from 3.87 to ~1.99 nats/char against 2.91 for the unigram model. Beyond ~600 steps this tiny corpus is memorised (train 0.18 / val 3.5 at 1500 steps), so the default stops early.
+
 ## Demo
-Planned. Day 1 ships the model library:
+Planned. The model library:
 ```python
 from glassgpt import Config, GPT, CharTokenizer
 
@@ -52,7 +58,7 @@ cache["attn"][0].shape  # (1, 2, 5, 5): layer-0 attention for each head
 ## Roadmap
 See [PLAN.md](PLAN.md) for the 7-day arc.
 - [x] Model, tokenizer, optimizer, gradient checks
-- [ ] Training CLI and corpus
+- [x] Training CLI and corpus
 - [ ] Weight export
 - [ ] TypeScript inference with Python parity
 - [ ] Attention + probability explorer UI
